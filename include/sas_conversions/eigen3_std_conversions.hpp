@@ -25,4 +25,3 @@
 
 //Everything that does not depend on ROS is now at sas_core
 #include <sas_core/eigen3_std_conversions.hpp>
-

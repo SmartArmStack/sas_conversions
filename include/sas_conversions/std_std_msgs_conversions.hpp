@@ -66,4 +66,4 @@ bool std_msgs_bool_to_bool(const sas_msgs::msg::Bool& b);
  * @return sas_msgs::msg::Bool The resulting message containing the value.
  */
 sas_msgs::msg::Bool bool_to_std_msgs_bool(const bool& b);
-}
+}  // namespace sas

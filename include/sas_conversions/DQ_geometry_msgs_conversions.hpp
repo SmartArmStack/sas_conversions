@@ -23,20 +23,20 @@
 #
 # ################################################################*/
 
-#include<dqrobotics/DQ.h>
+#include <dqrobotics/DQ.h>
 
-#include<rclcpp/rclcpp.hpp>
+#include <rclcpp/rclcpp.hpp>
 
-#include<std_msgs/msg/header.hpp>
+#include <std_msgs/msg/header.hpp>
 
-#include<geometry_msgs/msg/point.hpp>
-#include<geometry_msgs/msg/point_stamped.hpp>
-#include<geometry_msgs/msg/quaternion.hpp>
-#include<geometry_msgs/msg/pose.hpp>
-#include<geometry_msgs/msg/pose_stamped.hpp>
-#include<geometry_msgs/msg/wrench.hpp>
-#include<geometry_msgs/msg/wrench_stamped.hpp>
-#include<geometry_msgs/msg/twist.hpp>
+#include <geometry_msgs/msg/point.hpp>
+#include <geometry_msgs/msg/point_stamped.hpp>
+#include <geometry_msgs/msg/quaternion.hpp>
+#include <geometry_msgs/msg/pose.hpp>
+#include <geometry_msgs/msg/pose_stamped.hpp>
+#include <geometry_msgs/msg/wrench.hpp>
+#include <geometry_msgs/msg/wrench_stamped.hpp>
+#include <geometry_msgs/msg/twist.hpp>
 
 using namespace DQ_robotics;
 
@@ -234,5 +234,4 @@ void geometry_msgs_twist_to_dq(const geometry_msgs::msg::Twist& msg, DQ& linear,
  */
 geometry_msgs::msg::Twist dq_to_geometry_msgs_twist(const DQ& linear, const DQ& angular);
 
-}
-
+}  // namespace sas

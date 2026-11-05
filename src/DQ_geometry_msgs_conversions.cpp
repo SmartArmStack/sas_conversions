@@ -22,17 +22,17 @@
 #
 # ################################################################*/
 
-#include<sas_conversions/DQ_geometry_msgs_conversions.hpp>
+#include <sas_conversions/DQ_geometry_msgs_conversions.hpp>
 
 namespace sas
 {
 
-DQ geometry_msgs_point_to_dq(const geometry_msgs::msg::Point &msg)
+DQ geometry_msgs_point_to_dq(const geometry_msgs::msg::Point& msg)
 {
-    return DQ(0,msg.x,msg.y,msg.z,0,0,0,0);
+    return DQ(0, msg.x, msg.y, msg.z, 0, 0, 0, 0);
 }
 
-geometry_msgs::msg::Point dq_to_geometry_msgs_point(const DQ &dq)
+geometry_msgs::msg::Point dq_to_geometry_msgs_point(const DQ& dq)
 {
     geometry_msgs::msg::Point p;
     p.x = dq.q(1);
@@ -41,13 +41,12 @@ geometry_msgs::msg::Point dq_to_geometry_msgs_point(const DQ &dq)
     return p;
 }
 
-
-DQ geometry_msgs_point_stamped_to_dq(const geometry_msgs::msg::PointStamped &msg)
+DQ geometry_msgs_point_stamped_to_dq(const geometry_msgs::msg::PointStamped& msg)
 {
     return geometry_msgs_point_to_dq(msg.point);
 }
 
-geometry_msgs::msg::PointStamped dq_to_geometry_msgs_point_stamped(const DQ &dq)
+geometry_msgs::msg::PointStamped dq_to_geometry_msgs_point_stamped(const DQ& dq)
 {
     geometry_msgs::msg::PointStamped p;
     p.header = std_msgs::msg::Header();
@@ -58,15 +57,11 @@ geometry_msgs::msg::PointStamped dq_to_geometry_msgs_point_stamped(const DQ &dq)
 
 DQ geometry_msgs_pose_to_dq(const geometry_msgs::msg::Pose& msg)
 {
-    const DQ t(
-                0,
-                msg.position.x,
-                msg.position.y,
-                msg.position.z);
+    const DQ t(0, msg.position.x, msg.position.y, msg.position.z);
 
     const DQ r = geometry_msgs_quaternion_to_dq(msg.orientation);
 
-    return (r+0.5*E_*t*r);
+    return (r + 0.5 * E_ * t * r);
 }
 
 geometry_msgs::msg::Pose dq_to_geometry_msgs_pose(const DQ& dq)
@@ -98,11 +93,10 @@ geometry_msgs::msg::PoseStamped dq_to_geometry_msgs_pose_stamped(const DQ& dq)
     return posed_stamped;
 }
 
-
-DQ geometry_msgs_quaternion_to_dq(const geometry_msgs::msg::Quaternion &msg)
+DQ geometry_msgs_quaternion_to_dq(const geometry_msgs::msg::Quaternion& msg)
 {
-    const  DQ r  = DQ(msg.w,msg.x,msg.y,msg.z);
-    const  DQ nr = normalize(r);
+    const DQ r = DQ(msg.w, msg.x, msg.y, msg.z);
+    const DQ nr = normalize(r);
     return nr;
 }
 
@@ -116,19 +110,19 @@ geometry_msgs::msg::Quaternion dq_to_geometry_msgs_quaternion(const DQ& dq)
     return r;
 }
 
-void geometry_msgs_wrench_to_dq(const geometry_msgs::msg::Wrench &msg, DQ &force, DQ &torque)
+void geometry_msgs_wrench_to_dq(const geometry_msgs::msg::Wrench& msg, DQ& force, DQ& torque)
 {
     force = DQ(0);
-    force.q(1)=msg.force.x;
-    force.q(2)=msg.force.y;
-    force.q(3)=msg.force.z;
+    force.q(1) = msg.force.x;
+    force.q(2) = msg.force.y;
+    force.q(3) = msg.force.z;
     torque = DQ(0);
-    torque.q(1)=msg.torque.x;
-    torque.q(2)=msg.torque.y;
-    torque.q(3)=msg.torque.z;
+    torque.q(1) = msg.torque.x;
+    torque.q(2) = msg.torque.y;
+    torque.q(3) = msg.torque.z;
 }
 
-geometry_msgs::msg::Wrench dq_to_geometry_msgs_wrench(const DQ &force, const DQ &torque)
+geometry_msgs::msg::Wrench dq_to_geometry_msgs_wrench(const DQ& force, const DQ& torque)
 {
     geometry_msgs::msg::Wrench wrench;
     wrench.force.x = force.q(1);
@@ -142,21 +136,21 @@ geometry_msgs::msg::Wrench dq_to_geometry_msgs_wrench(const DQ &force, const DQ 
     return wrench;
 }
 
-void geometry_msgs_wrench_stamped_to_dq(const geometry_msgs::msg::WrenchStamped &msg, DQ &force, DQ &torque)
+void geometry_msgs_wrench_stamped_to_dq(const geometry_msgs::msg::WrenchStamped& msg, DQ& force, DQ& torque)
 {
-    geometry_msgs_wrench_to_dq(msg.wrench,force,torque);
+    geometry_msgs_wrench_to_dq(msg.wrench, force, torque);
 }
 
-geometry_msgs::msg::WrenchStamped dq_to_geometry_msgs_wrench_stamped(const DQ &force, const DQ &torque)
+geometry_msgs::msg::WrenchStamped dq_to_geometry_msgs_wrench_stamped(const DQ& force, const DQ& torque)
 {
     geometry_msgs::msg::WrenchStamped wrench_stamped;
     wrench_stamped.header = std_msgs::msg::Header();
     wrench_stamped.header.stamp = rclcpp::Clock().now();
-    wrench_stamped.wrench = dq_to_geometry_msgs_wrench(force,torque);
+    wrench_stamped.wrench = dq_to_geometry_msgs_wrench(force, torque);
     return wrench_stamped;
 }
 
-void geometry_msgs_twist_to_dq(const geometry_msgs::msg::Twist &msg, DQ &linear, DQ &angular)
+void geometry_msgs_twist_to_dq(const geometry_msgs::msg::Twist& msg, DQ& linear, DQ& angular)
 {
     linear.q(1) = msg.linear.x;
     linear.q(2) = msg.linear.y;
@@ -166,7 +160,7 @@ void geometry_msgs_twist_to_dq(const geometry_msgs::msg::Twist &msg, DQ &linear,
     angular.q(3) = msg.angular.z;
 }
 
-geometry_msgs::msg::Twist dq_to_geometry_msgs_twist(const DQ &linear, const DQ &angular)
+geometry_msgs::msg::Twist dq_to_geometry_msgs_twist(const DQ& linear, const DQ& angular)
 {
     geometry_msgs::msg::Twist twist;
     twist.linear.x = linear.q(1);
@@ -179,4 +173,4 @@ geometry_msgs::msg::Twist dq_to_geometry_msgs_twist(const DQ &linear, const DQ &
     return twist;
 }
 
-}
+}  // namespace sas

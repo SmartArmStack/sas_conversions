@@ -22,12 +22,12 @@
 #
 # ################################################################*/
 
-#include<sas_conversions/std_std_msgs_conversions.hpp>
+#include <sas_conversions/std_std_msgs_conversions.hpp>
 
 namespace sas
 {
 
-double std_msgs_float64_to_double(const sas_msgs::msg::Float64 &f64)
+double std_msgs_float64_to_double(const sas_msgs::msg::Float64& f64)
 {
     return double(f64.data);
 }
@@ -39,7 +39,7 @@ sas_msgs::msg::Float64 double_to_std_msgs_float64(const double& d)
     return (stdmsgsfloat);
 }
 
-bool std_msgs_bool_to_bool(const sas_msgs::msg::Bool &b)
+bool std_msgs_bool_to_bool(const sas_msgs::msg::Bool& b)
 {
     return bool(b.data);
 }
@@ -51,6 +51,4 @@ sas_msgs::msg::Bool bool_to_std_msgs_bool(const bool& b)
     return (stdmsgsbool);
 }
 
-}
-
-
+}  // namespace sas

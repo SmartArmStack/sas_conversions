@@ -28,7 +28,7 @@
 using namespace DQ_robotics;
 using namespace sas;
 
-int main(int,char**)
+int main(int, char**)
 {
     // Pose
     DQ x(1);
@@ -37,7 +37,7 @@ int main(int,char**)
     assert(x == x_back);
 
     // Point
-    DQ p = i_ + 2*j_ + 3*k_;
+    DQ p = i_ + 2 * j_ + 3 * k_;
     auto p_msg = dq_to_geometry_msgs_point(p);
     auto p_back = geometry_msgs_point_to_dq(p_msg);
     assert(p == p_back);
@@ -48,7 +48,7 @@ int main(int,char**)
     assert(p == ps_back);
 
     // Quaternion
-    DQ r = cos(pi/4.0) + sin(pi/4.0)*k_;
+    DQ r = cos(pi / 4.0) + sin(pi / 4.0) * k_;
     auto r_msg = dq_to_geometry_msgs_quaternion(r);
     auto r_back = geometry_msgs_quaternion_to_dq(r_msg);
     assert(r == r_back);
@@ -59,8 +59,8 @@ int main(int,char**)
     assert(x == xs_back);
 
     // Wrench
-    DQ force = i_ + 2*j_ + 3*k_;
-    DQ torque = i_ + 2*j_ + 3*k_;
+    DQ force = i_ + 2 * j_ + 3 * k_;
+    DQ torque = i_ + 2 * j_ + 3 * k_;
     auto wrench_msg = dq_to_geometry_msgs_wrench(force, torque);
     DQ force_back, torque_back;
     geometry_msgs_wrench_to_dq(wrench_msg, force_back, torque_back);
@@ -73,8 +73,8 @@ int main(int,char**)
     assert(force == force_back2 && torque == torque_back2);
 
     // Twist
-    DQ linear = i_ + 2*j_ + 3*k_;
-    DQ angular = i_ + 2*j_ + 3*k_;
+    DQ linear = i_ + 2 * j_ + 3 * k_;
+    DQ angular = i_ + 2 * j_ + 3 * k_;
     auto twist_msg = dq_to_geometry_msgs_twist(linear, angular);
     DQ linear_back(0), angular_back(0);
     geometry_msgs_twist_to_dq(twist_msg, linear_back, angular_back);
