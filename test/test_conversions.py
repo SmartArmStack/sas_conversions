@@ -23,6 +23,8 @@ import pytest
 import rclpy
 from dqrobotics import E_, i_, j_, k_, vec8
 from geometry_msgs.msg import Point, Pose, Quaternion, Twist, Vector3, Wrench
+from rclpy.time import Time
+from rclpy.utilities import try_shutdown
 
 import sas_conversions as sc
 
@@ -58,7 +60,7 @@ def node():
     node = rclpy.create_node("test_conversions")
     yield node
     node.destroy_node()
-    rclpy.try_shutdown()
+    try_shutdown()
 
 
 @pytest.mark.parametrize("to_msg, to_dq, dq, msg", [
@@ -101,7 +103,7 @@ def test_stamped(node):
 
     now = node.get_clock().now().nanoseconds
     for msg in (pose, wrench):
-        assert abs(now - rclpy.time.Time.from_msg(msg.header.stamp).nanoseconds) < 5e9
+        assert abs(now - Time.from_msg(msg.header.stamp).nanoseconds) < 5e9
 
     # The time comes from the node, so there is none without it
     assert sc.dq_to_geometry_msgs_pose_stamped(POSE).header.stamp.sec == 0
