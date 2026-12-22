@@ -9,6 +9,7 @@
 - `include/sas_conversions/` — public C++ headers.
 - `sas_conversions/` — Python conversion modules.
 - `src/` — C++ implementation and examples.
+- `test/` — tests for both, run with `colcon test`.
 
 ## C++
 
@@ -23,7 +24,7 @@
 
 | Module                            | Purpose                                   |
 |-----------------------------------|-------------------------------------------|
-| `std_std_msgs_conversions.py`     | Converts `float64` and `bool` types.      |
+| `std_std_msgs_conversions.py`     | Converts the `float64` type.              |
 | `DQ_geometry_msgs_conversions.py` | Converts `geometry_msgs` to `dqrobotics`. |
 
 ## Examples
