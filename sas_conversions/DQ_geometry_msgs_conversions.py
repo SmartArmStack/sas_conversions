@@ -216,7 +216,7 @@ def geometry_msgs_wrench_stamped_to_dq(msg):
     @param msg `geometry_msgs.msg.WrenchStamped` to convert.
     @return tuple(dqrobotics.DQ, dqrobotics.DQ) (force, torque)
     """
-    return geometry_msgs_wrench_to_dq(msg)
+    return geometry_msgs_wrench_to_dq(msg.wrench)
 
 
 def dq_to_geometry_msgs_wrench_stamped(force, torque, node: Node | None = None):
