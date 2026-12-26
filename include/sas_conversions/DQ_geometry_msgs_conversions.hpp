@@ -38,6 +38,7 @@
 #include <geometry_msgs/msg/wrench_stamped.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 
+// NOLINTNEXTLINE(google-build-using-namespace): code that includes this header relies on it.
 using namespace DQ_robotics;
 
 namespace sas
